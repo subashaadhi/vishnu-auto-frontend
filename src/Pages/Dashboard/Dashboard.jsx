@@ -8,12 +8,12 @@ import PointOfSaleIcon from '@mui/icons-material/PointOfSale';
 import ArchiveIcon from '@mui/icons-material/Archive';
 import Sidebar from '../../Components/WrapperComponents/Global/sidebar';
 import TopHeader from '../../Components/WrapperComponents/Global/TopHeader';
-import DashboardSearch from '../../Components/SpecifiedComponents/Dashboard/DashboardBoardSearch';
+import DashboardSearch from '../../Components/SpecifiedComponents/Dashboard/DashboardSearch';
 import KpiCard from '../../Components/SpecifiedComponents/Dashboard/KpiCard';
 import QuickActionButton from '../../Components/SpecifiedComponents/Dashboard/QuickAccessButton';
 import LowStockTable from '../../Components/WrapperComponents/Dashboard/LowStockTable';
-
-
+import SearchTrigger from '../../Components/SpecifiedComponents/Global/SearchTrigger';
+import SearchModal from '../../Components/SpecifiedComponents/Global/SearchModal';
 
 const actionButtons = [
     {
@@ -51,6 +51,19 @@ const Dashboard = () => {
     });
 
     const [loading, setLoading] = useState(true);
+
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                setIsSearchOpen(true);
+            }
+        };
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, []);
 
     useEffect(() => {
         const fetchDashboardMetrics = async () => {
@@ -121,8 +134,10 @@ const Dashboard = () => {
                     <Typography variant="h4" sx={{ color: 'primary.main', fontWeight: 700, fontFamily: '"Sora", sans-serif', letterSpacing: '-0.5px' }}>
                         Welcome back, Vishnu
                     </Typography>
-                    <DashboardSearch />
+                    <SearchTrigger onClick={() => setIsSearchOpen(true)} />
                 </Box>
+                <SearchModal open={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+
 
                 {/* Row 2: KPI Metrics Cards */}
                 {loading ? (
