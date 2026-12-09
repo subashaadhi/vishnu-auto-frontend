@@ -4,6 +4,7 @@ import { ThemeProvider, CssBaseline } from '@mui/material';
 import { theme } from './theme';
 import Dashboard from './Pages/Dashboard/Dashboard'
 import Inventory from './Pages/Inventory/Inventory'
+import Billing from './Pages/Billing/Billing'
 
 function App() {
   return (
@@ -16,9 +17,7 @@ function App() {
           
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/inventory" element={<Inventory />} />
-          
-          {/* Adutha adutha pages namma build pannum pothu inga add pannuvom */}
-          {/* <Route path="/pos" element={<POS />} /> */}
+          <Route path="/pos" element={<Billing />} />
         </Routes>
       </Router>
 
