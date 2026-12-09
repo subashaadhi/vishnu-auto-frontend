@@ -5,6 +5,7 @@ import { theme } from './theme';
 import Dashboard from './Pages/Dashboard/Dashboard'
 import Inventory from './Pages/Inventory/Inventory'
 import Billing from './Pages/Billing/Billing'
+import SalesHistory from './Pages/SalesHistory/SalesHistory'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/inventory" element={<Inventory />} />
           <Route path="/pos" element={<Billing />} />
+          <Route path="/sales-history" element={<SalesHistory />} />
         </Routes>
       </Router>
 
