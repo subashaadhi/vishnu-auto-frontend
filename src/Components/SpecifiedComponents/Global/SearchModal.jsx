@@ -11,30 +11,43 @@ const SearchModal = ({ open, onClose }) => {
     const [results, setResults] = useState([]);
 
     useEffect(() => {
-        if (query.trim().length > 1) {
-            setLoading(true);
-            const timer = setTimeout(async () => {
-                try {
-                    const response = await axios.get('http://localhost:5000/api/search', {
-                        params: { q: query }
-                    }); setResults(response.data.data || []);
-                } catch (error) {
-                    console.error(`Search fetch Error: ${error}`)
-                } finally {
-                    setLoading(false);
-                }
+        if (query.trim().length <= 1) return;
 
-            }, 500);
-            return () => clearTimeout(timer);
+        let isActive = true;
+        const timer = setTimeout(async () => {
+            try {
+                const response = await axios.get('http://localhost:5000/api/search', {
+                    params: { q: query }
+                });
+                if (isActive) setResults(response.data.data || []);
+            } catch (error) {
+                console.error(`Search fetch Error: ${error}`);
+            } finally {
+                if (isActive) setLoading(false);
+            }
+        }, 500);
+
+        return () => {
+            isActive = false;
+            clearTimeout(timer);
+        };
+    }, [query]);
+
+    const handleQueryChange = (e) => {
+        const nextQuery = e.target.value;
+        setQuery(nextQuery);
+        if (nextQuery.trim().length > 1) {
+            setLoading(true);
         } else {
             setResults([]);
             setLoading(false);
         }
-    }, [query]);
+    };
 
     const handleClose = () => {
         setQuery('');
         setResults([]);
+        setLoading(false);
         onClose();
     }
 
@@ -53,7 +66,7 @@ const SearchModal = ({ open, onClose }) => {
                     fullWidth
                     placeholder="Type to search auto spares or bills..."
                     value={query}
-                    onChange={(e) => setQuery(e.target.value)}
+                    onChange={handleQueryChange}
                     sx={{ fontSize: '16px', fontFamily: '"Manrope", sans-serif' }}
                 />
                 <Box sx={{ bgcolor: '#f3f4f5', px: 1, py: 0.5, borderRadius: '4px', cursor: 'pointer' }} onClick={handleClose}>

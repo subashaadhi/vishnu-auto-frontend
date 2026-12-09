@@ -6,7 +6,7 @@ import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import WarningIcon from '@mui/icons-material/Warning';
 import PointOfSaleIcon from '@mui/icons-material/PointOfSale';
 import ArchiveIcon from '@mui/icons-material/Archive';
-import Sidebar from '../../Components/WrapperComponents/Global/sidebar';
+import Sidebar from '../../Components/WrapperComponents/Global/Sidebar';
 import TopHeader from '../../Components/WrapperComponents/Global/TopHeader';
 import DashboardSearch from '../../Components/SpecifiedComponents/Dashboard/DashboardSearch';
 import KpiCard from '../../Components/SpecifiedComponents/Dashboard/KpiCard';

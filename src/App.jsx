@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import { theme } from './theme';
 import Dashboard from './Pages/Dashboard/Dashboard'
+import Inventory from './Pages/Inventory/Inventory'
 
 function App() {
   return (
@@ -14,10 +15,10 @@ function App() {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/inventory" element={<Inventory />} />
           
           {/* Adutha adutha pages namma build pannum pothu inga add pannuvom */}
           {/* <Route path="/pos" element={<POS />} /> */}
-          {/* <Route path="/inventory" element={<Inventory />} /> */}
         </Routes>
       </Router>
 
