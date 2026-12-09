@@ -44,7 +44,7 @@ const SearchModal = ({ open, onClose }) => {
             onClose={handleClose}
             fullWidth
             maxWidth="sm"
-            slotProps={{ paper: {sx: { borderRadius: '12px', top: 0, position: 'absolute', p: 0 }}  }}
+            slotProps={{ paper: { sx: { borderRadius: '12px', top: 0, position: 'absolute', p: 0 } } }}
         >
             <Box sx={{ display: 'flex', alignItems: 'center', p: 2, borderBottom: '1px solid #e1e3e4' }}>
                 <SearchIcon sx={{ color: 'primary.main', mr: 2 }} />
