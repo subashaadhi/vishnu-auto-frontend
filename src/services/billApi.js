@@ -1,13 +1,13 @@
-import axios from 'axios';
+import api from './api';
 
-const BILLS_API_URL = 'http://localhost:5000/api/bills';
+const BILLS_ENDPOINT = '/api/bills';
 
 export const getBills = async () => {
-  const response = await axios.get(BILLS_API_URL);
+  const response = await api.get(BILLS_ENDPOINT);
   return Array.isArray(response.data?.data) ? response.data.data : [];
 };
 
 export const createBill = async (payload) => {
-  const response = await axios.post(BILLS_API_URL, payload);
+  const response = await api.post(BILLS_ENDPOINT, payload);
   return response.data?.data;
 };

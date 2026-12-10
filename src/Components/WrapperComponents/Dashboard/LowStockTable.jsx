@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../../services/api';
 import { Box, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Button, CircularProgress } from '@mui/material';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import DownloadIcon from '@mui/icons-material/Download';
@@ -15,7 +15,7 @@ const LowStockTable = () => {
     useEffect(() => {
         const fetchLowStock = async () => {
             try {
-                const response = await axios.get('http://localhost:5000/api/spares');
+                const response = await api.get('/api/spares');
 
                 // 1. response.data ulla irukka 'data' array-va edukurom
                 const sparesArray = response.data.data;

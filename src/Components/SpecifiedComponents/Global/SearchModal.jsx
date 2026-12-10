@@ -3,7 +3,7 @@ import { Box, InputBase, Typography, Dialog, DialogContent, List, ListItemButton
 import SearchIcon from '@mui/icons-material/Search';
 import BuildIcon from '@mui/icons-material/Build';
 import ReceiptIcon from '@mui/icons-material/Receipt';
-import axios from 'axios';
+import api from '../../../services/api';
 
 const SearchModal = ({ open, onClose }) => {
     const [query, setQuery] = useState('');
@@ -16,7 +16,7 @@ const SearchModal = ({ open, onClose }) => {
         let isActive = true;
         const timer = setTimeout(async () => {
             try {
-                const response = await axios.get('http://localhost:5000/api/search', {
+                const response = await api.get('/api/search', {
                     params: { q: query }
                 });
                 if (isActive) setResults(response.data.data || []);

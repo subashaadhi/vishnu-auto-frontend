@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Box, Typography, Badge } from '@mui/material';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
-import axios from 'axios';
+import api from '../../../services/api';
 import HeaderNotification from '../../SpecifiedComponents/Global/HeaderNotification';
 import HeaderProfile from '../../SpecifiedComponents/Global/HeaderProfile';
 import NotificationDrawer from './NotificationDrawer';
@@ -32,7 +32,7 @@ const TopHeader = () => {
     const fetchNotifications = useCallback(async () => {
         setLoadingNotifs(true);
         try {
-            const response = await axios.get('http://localhost:5000/api/notifications');
+            const response = await api.get('/api/notifications');
             const { list, count } = parseNotificationsPayload(response.data);
             setNotifications(list);
             setAlertCount(count);
@@ -48,7 +48,7 @@ const TopHeader = () => {
 
         const initNotifications = async () => {
             try {
-                const response = await axios.get('http://localhost:5000/api/notifications');
+                const response = await api.get('/api/notifications');
                 if (!isActive) return;
                 const { list, count } = parseNotificationsPayload(response.data);
                 setNotifications(list);

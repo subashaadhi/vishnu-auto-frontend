@@ -1,24 +1,24 @@
-import axios from 'axios';
+import api from './api';
 
-const SPARES_API_URL = 'http://localhost:5000/api/spares';
+const SPARES_ENDPOINT = '/api/spares';
 
 export const getSpares = async () => {
-  const response = await axios.get(SPARES_API_URL);
+  const response = await api.get(SPARES_ENDPOINT);
   return Array.isArray(response.data?.data) ? response.data.data : [];
 };
 
 export const createSpare = async (payload) => {
-  const response = await axios.post(SPARES_API_URL, payload);
+  const response = await api.post(SPARES_ENDPOINT, payload);
   return response.data?.data;
 };
 
 export const updateSpare = async (id, payload) => {
-  const response = await axios.put(`${SPARES_API_URL}/${id}`, payload);
+  const response = await api.put(`${SPARES_ENDPOINT}/${id}`, payload);
   return response.data?.data;
 };
 
 export const deleteSpare = async (id) => {
-  const response = await axios.delete(`${SPARES_API_URL}/${id}`);
+  const response = await api.delete(`${SPARES_ENDPOINT}/${id}`);
   return response.data;
 };
 

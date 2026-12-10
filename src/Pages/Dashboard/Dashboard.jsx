@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios'
+import api from '../../services/api';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
@@ -68,7 +68,7 @@ const Dashboard = () => {
     useEffect(() => {
         const fetchDashboardMetrics = async () => {
             try {
-                const response = await axios.get('http://localhost:5000/api/dashboard');
+                const response = await api.get('/api/dashboard');
                 const data = response.data.data;
                 setMetrics({
                     totalRevenue: data.totalRevenue || 0,
